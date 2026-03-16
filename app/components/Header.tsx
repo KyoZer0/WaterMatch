@@ -1,0 +1,103 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+
+const navLinks = [
+  { href: '/play', label: 'Play' },
+  { href: '/how-to-play', label: 'How to Play' },
+  { href: '/blog', label: 'Water Notes' },
+  { href: '/about', label: 'About' },
+];
+
+export default function Header() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    document.body.classList.toggle('nav-open', isOpen);
+    return () => document.body.classList.remove('nav-open');
+  }, [isOpen]);
+
+  useEffect(() => {
+    function handleResize() {
+      if (window.innerWidth > 768) {
+        setIsOpen(false);
+      }
+    }
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  return (
+    <>
+      <header className="site-header">
+        <div className="site-header-bar">
+          <button
+            type="button"
+            className="site-header-menu"
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isOpen}
+            onClick={() => setIsOpen((open) => !open)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+
+          <Link href="/" className="site-header-logo">
+            Water Match
+          </Link>
+
+          <nav className="site-header-nav" aria-label="Primary navigation">
+            {navLinks.map((link) => (
+              <Link key={link.href} href={link.href} className="site-header-link">
+                {link.label}
+              </Link>
+            ))}
+            <Link href="/play" className="site-header-cta">
+              Start Sorting
+            </Link>
+          </nav>
+        </div>
+      </header>
+
+      <div
+        className={`site-drawer-backdrop${isOpen ? ' is-open' : ''}`}
+        onClick={() => setIsOpen(false)}
+        aria-hidden={!isOpen}
+      />
+
+      <aside className={`site-drawer${isOpen ? ' is-open' : ''}`} aria-hidden={!isOpen}>
+        <div className="site-drawer-head">
+          <Link href="/" className="site-drawer-logo" onClick={() => setIsOpen(false)}>
+            Water Match
+          </Link>
+          <button
+            type="button"
+            className="site-drawer-close"
+            aria-label="Close menu"
+            onClick={() => setIsOpen(false)}
+          >
+            x
+          </button>
+        </div>
+
+        <nav className="site-drawer-nav" aria-label="Mobile navigation">
+          {navLinks.map((link) => (
+            <Link key={link.href} href={link.href} className="site-drawer-link" onClick={() => setIsOpen(false)}>
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="site-drawer-footer">
+          <p>Settle into a calm little brain break, read a quick guide, or jump straight into a fresh color sort.</p>
+          <Link href="/play" className="site-drawer-cta" onClick={() => setIsOpen(false)}>
+            Start Sorting
+          </Link>
+        </div>
+      </aside>
+    </>
+  );
+}

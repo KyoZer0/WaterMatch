@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Water Match</title>
+<link rel="stylesheet" href="/game/styles.css">
+</head>
+<body>
+
+<!-- MENU -->
+<div class="screen active" id="screen-menu">
+  <div class="menu-title">Water <em>Match</em></div>
+  <div class="menu-sub">water sorting puzzle</div>
+  <div class="menu-preview" id="menuPreview"></div>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:11px">
+    <button class="btn btn-fill" onclick="gotoLevels()" style="min-width:180px;font-size:16px">Play</button>
+    <button class="btn btn-ghost" onclick="openOvl('ovl-how')">How to play</button>
+  </div>
+</div>
+
+<!-- LEVELS -->
+<div class="screen" id="screen-levels">
+  <div class="levels-header">
+    <button class="btn-icon" onclick="gotoMenu()">←</button>
+    <div class="levels-heading">Levels</div>
+  </div>
+  <div class="levels-grid" id="levelsGrid"></div>
+</div>
+
+<!-- GAME -->
+<div class="screen" id="screen-game">
+  <div class="game-header">
+    <div>
+      <div class="game-level-lbl" id="gameLevelLbl">Level 1</div>
+      <div class="game-moves-lbl"><span id="movesNum">0</span> moves</div>
+    </div>
+    <div class="game-acts">
+      <button class="btn-icon" onclick="restartLevel()" title="Restart">↺</button>
+      <button class="btn-icon" onclick="gotoLevels()">✕</button>
+    </div>
+  </div>
+  <div class="board-area" id="boardArea">
+    <canvas id="pourCanvas"></canvas>
+    <div class="board" id="board"></div>
+  </div>
+</div>
+
+<!-- HOW TO PLAY -->
+<div class="overlay" id="ovl-how">
+  <div class="ovl-card">
+    <div class="ovl-title">How to Play</div>
+    <div class="ovl-sub" style="margin-top:12px">
+      Each tube holds <strong style="color:var(--text)">4 layers</strong> of liquid — all mixed up.<br><br>
+      Tap a tube to <strong style="color:var(--text)">select</strong> it, tap another to <strong style="color:var(--text)">pour</strong>.<br><br>
+      You can only pour onto the <strong style="color:var(--text)">same color</strong> or into an <strong style="color:var(--text)">empty tube</strong>.<br><br>
+      Sort every tube to hold <strong style="color:var(--text)">one pure color</strong>.
+    </div>
+    <div class="ovl-btns"><button class="btn btn-fill" style="min-width:130px" onclick="closeOvl('ovl-how')">Got it</button></div>
+  </div>
+</div>
+
+<!-- WIN -->
+<div class="overlay" id="ovl-win">
+  <div class="ovl-card">
+    <span class="win-mark">✦</span>
+    <div class="ovl-title">Level <span id="winLvlNum">1</span></div>
+    <div class="ovl-sub"><span id="winMovesNum">0</span> moves</div>
+    <div class="win-stars" id="winStarsEl"></div>
+    <div class="ovl-btns">
+      <button class="btn btn-ghost" onclick="restartLevel();closeOvl('ovl-win')">Replay</button>
+      <button class="btn btn-fill" onclick="nextLevel()">Next level →</button>
+    </div>
+  </div>
+</div>
+
+<script src="/game/js/state.js"></script>
+<script src="/game/js/audio.js"></script>
+<script src="/game/js/levels.js"></script>
+<script src="/game/js/render.js"></script>
+<script src="/game/js/effects.js"></script>
+<script src="/game/js/game.js"></script>
+<script src="/game/js/navigation.js"></script>
+<script src="/game/js/main.js"></script>
+</body>
+</html>
